@@ -277,10 +277,19 @@ nav{font-size:14px}
 .ribbon div{font-size:20px}
 label,.lbl{font-size:13px}
 input[type=text],input[type=tel],input[type=date],input[type=time],select,textarea{font-size:15px}
-/* appointment sent popup */
+/* booking page: heading and form only */
+.bk{grid-template-columns:minmax(0,760px);justify-content:center}
+.bk>div:first-child{text-align:center}
+.bk>div:first-child .lead{margin-inline:auto}
+body.is-book footer,body.is-book .float{display:none}
+.thx-go{margin-top:18px;font-size:14px;font-weight:500}
+.thx-bar{height:5px;margin-top:10px;border-radius:99px;background:var(--sand);overflow:hidden}
+.thx-bar i{display:block;height:100%;background:#25a85a;transform:scaleX(0);transform-origin:left}
+.thx.run .thx-bar i{transform:scaleX(1);transition:transform 4s linear}
+/* appointment popup */
 .thx{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;background:rgba(15,9,6,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
 .thx.on{opacity:1;pointer-events:auto}
-.thx-box{position:relative;width:min(460px,100%);background:#fbf8f2;border-radius:26px;padding:44px 34px 32px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:translateY(24px) scale(.96);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.thx-box{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fbf8f2;border-radius:26px;padding:44px 34px 32px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:translateY(24px) scale(.96);transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .thx.on .thx-box{transform:none}
 .thx-ok{width:78px;height:78px;margin:0 auto 22px;border-radius:50%;background:#25a85a;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(37,168,90,.5);animation:thxp 1.8s .5s ease-out 2}
 .thx-ok svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
@@ -405,12 +414,7 @@ input[type=text],input[type=tel],input[type=date],input[type=time],select,textar
 <div id="book"><div class="wrap bk">
   <div>
     <h1>Book your design appointment</h1>
-    <p class="lead">Share a few details and your request goes straight to our team on WhatsApp. We are available 24 hours a day, 7 days a week.</p>
-    <div class="info">
-      <a href="tel:+916297001366"><span style="font-size:24px">&#9742;</span><span>+91 6297 001 366<small>Call any time, day or night</small></span></a>
-      <a href="https://wa.me/916297001366" target="_blank" rel="noopener"><span style="font-size:24px">&#9993;</span><span>WhatsApp us<small>Fastest way to share photos and plans</small></span></a>
-      <div><span class="dot"></span><span>Open 24x7<small>Appointments any day, any time slot</small></span></div>
-    </div>
+    <p class="lead">Share a few details and send your request to our team on WhatsApp.</p>
   </div>
   <div class="form" id="fm">
     <form id="bf" novalidate>
@@ -435,12 +439,11 @@ input[type=text],input[type=tel],input[type=date],input[type=time],select,textar
       <div class="fld"><label for="ms">Tell us about the project (optional)</label><textarea id="ms" placeholder="Room size, budget, style you like"></textarea></div>
       <div class="err" id="eform" role="alert" style="display:none;font-size:14px;font-weight:500;margin:0 0 12px"></div>
       <button class="btn" type="submit">Send request on WhatsApp</button>
-      <p class="note">Your request opens in WhatsApp, ready to send to +91 6297 001 366.</p>
     </form>
     <div class="done" id="dn">
       <h2>Request ready</h2>
-      <p class="lead" style="margin:auto">If WhatsApp did not open, tap the button below. You can also call us now, we are open 24x7.</p>
-      <div class="actions"><a id="wl" class="btn solid" target="_blank" rel="noopener">Open WhatsApp</a><a href="tel:+916297001366" class="btn ghost">Call now</a><button class="btn ghost" id="again">New request</button></div>
+      <p class="lead" style="margin:auto">If WhatsApp did not open, tap the button below and press Send.</p>
+      <div class="actions"><a id="wl" class="btn solid" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn ghost" id="again">New request</button></div>
     </div>
   </div>
 </div></div>
@@ -464,9 +467,11 @@ input[type=text],input[type=tel],input[type=date],input[type=time],select,textar
     <button class="thx-x" id="thx-x" type="button" aria-label="Close">&times;</button>
     <div class="thx-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></div>
     <h2 id="thx-t">Congratulations!</h2>
-    <p>Your appointment request has been sent to our team on WhatsApp. We will reply to you shortly.</p>
+    <p><b>We will contact you within 24 hours.</b><br>To complete your booking, press <b>Send</b> in WhatsApp.</p>
     <div class="thx-sum" id="thx-s"></div>
-    <div class="thx-act"><a id="thx-w" class="btn solid" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn ghost" id="thx-h" type="button">Back to home</button></div>
+    <div class="thx-go" id="thx-g" aria-live="polite">Taking you to WhatsApp&hellip;</div>
+    <div class="thx-bar" aria-hidden="true"><i></i></div>
+    <div class="thx-act"><a id="thx-w" class="btn solid">Open WhatsApp now</a><button class="btn ghost" id="thx-h" type="button">Back to home</button></div>
   </div>
 </div>
 
@@ -562,22 +567,27 @@ function sendBooking(e){
     const msg=`Hello Life Style Interior, I would like to book an appointment.\n\nName: ${nm}\nPhone: ${ph}\nService: ${sv}\nDate: ${when}\nTime: ${time}\nType: ${$('#mt').value}`+($('#ms').value.trim()?`\nProject: ${$('#ms').value.trim()}`:'');
     const url='https://wa.me/916297001366?text='+encodeURIComponent(msg);
     $('#wl').href=url;$('#fm').classList.add('sent');
-    try{window.open(url,'_blank','noopener')}catch(x){}
-    try{showThanks(nm,when,time,sv,url)}catch(x){console.error(x)}
-  }catch(err){console.error(err);bookErr('Something went wrong. Please tap the WhatsApp button below or call +91 6297 001 366.')}
+    try{showThanks(nm,when,time,sv,url)}catch(x){console.error(x);location.href=url}
+  }catch(err){console.error(err);bookErr('Something went wrong. Please try again.')}
 }
 $('#bf').addEventListener('submit',sendBooking);
 $('#bf').querySelector('button[type=submit]').addEventListener('click',e=>{e.preventDefault();sendBooking()});
 $('#again').onclick=()=>{$('#fm').classList.remove('sent');$('#bf').reset();dt.value=dt.min};
 
 /* appointment sent popup */
-const thx=$('#thx');let thxFocus=null;
+const thx=$('#thx');let thxFocus=null,thxTimer=0;
+function stopRedirect(){clearTimeout(thxTimer);thx.classList.remove('run')}
 function showThanks(nm,when,time,sv,url){
   const r=$('#thx-s');r.innerHTML='';
   [['Name',nm],['Service',sv],['Date',when],['Time',time]].forEach(([k,v])=>{const d=document.createElement('div');const a=document.createElement('span');a.textContent=k+': ';const b=document.createElement('b');b.textContent=v;b.style.fontWeight=500;d.append(a,b);r.appendChild(d)});
   $('#thx-w').href=url;thxFocus=document.activeElement;
-  thx.classList.add('on');thx.setAttribute('aria-hidden','false');$('#thx-x').focus()}
-function hideThanks(){thx.classList.remove('on');thx.setAttribute('aria-hidden','true');if(thxFocus&&thxFocus.focus)thxFocus.focus()}
+  thx.classList.add('on');thx.setAttribute('aria-hidden','false');$('#thx-x').focus();
+  stopRedirect();void thx.offsetWidth;thx.classList.add('run');
+  thxTimer=setTimeout(()=>{location.href=url},4000)}
+$('#thx-w').addEventListener('click',stopRedirect);
+addEventListener('pageshow',e=>{if(e.persisted)hideThanks()});
+addEventListener('hashchange',()=>{if(thx.classList.contains('on'))hideThanks()});
+function hideThanks(){stopRedirect();thx.classList.remove('on');thx.setAttribute('aria-hidden','true');if(thxFocus&&thxFocus.focus)thxFocus.focus()}
 $('#thx-x').onclick=hideThanks;
 thx.addEventListener('click',e=>{if(e.target===thx)hideThanks()});
 $('#thx-h').onclick=()=>{hideThanks();$('#fm').classList.remove('sent');$('#bf').reset();dt.value=dt.min;history.pushState('',document.title,location.pathname);route();scrollTo(0,0)};
